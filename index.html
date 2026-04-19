@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legenda Babylonia: Enam Batu Quarks</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+
+    <meta property="og:title" content="Legenda Babylonia: Enam Batu Quarks">
+    <meta property="og:description" content="Kisah epik pengorbanan enam dewa dalam menyegel tiran Anum di dalam Void.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/0a0a0f/d4af37?text=Legenda+Babylonia">
+    <meta property="og:type" content="website">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;500;700&display=swap');
+
+        /* CSS Variables untuk transisi Dark/Light Mode */
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #0a0a0f;
+            --text-light: #e0d8c0;
+            --text-muted: #b0a890;
+            --void-glow: #3a0ca3;
+            --hero-glow: #1c1124;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --modal-bg: #15151c;
+            --modal-overlay: rgba(10, 10, 15, 0.85);
+            --btn-bg: rgba(10, 10, 15, 0.8);
+            --footer-text: rgba(224, 216, 192, 0.5);
+
+            --asur-glow: #ff4d4d;
+            --shamash-glow: #ffd700;
+            --enlil-glow: #4dff4d;
+            --nergal-glow: #ff4dff;
+            --dupgall-glow: #4d4dff;
+            --marduk-glow: #ffffff;
+        }
+
+        body.light-mode {
+            --dark-bg: #f9f6f0;
+            --text-light: #2c2820;
+            --text-muted: #5a5446;
+            --void-glow: #d8b4e2;
+            --hero-glow: #e8e0d5;
+            --card-bg: rgba(0, 0, 0, 0.03);
+            --modal-bg: #ffffff;
+            --modal-overlay: rgba(255, 255, 255, 0.85);
+            --btn-bg: rgba(255, 255, 255, 0.8);
+            --footer-text: rgba(44, 40, 32, 0.6);
+            --marduk-glow: #888888;
+            --shamash-glow: #c5a028;
+            font-weight: 500;
+        }
+
+        /* Cinematic Fade-in Animation */
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            line-height: 1.8;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease, font-weight 0.5s ease;
+            animation: pageFadeIn 1.5s ease-out forwards;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, var(--hero-glow) 0%, var(--dark-bg) 70%);
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            transition: background 0.5s ease;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--dark-bg), transparent);
+            transition: background 0.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            font-style: italic;
+            color: var(--text-muted);
+            transition: color 0.5s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .story-section {
+            margin-bottom: 60px;
+            font-size: 1.3rem;
+            text-align: justify;
+        }
+
+        /* Drop Cap: Hanya pada paragraf pertama */
+        .story-section:first-of-type p::first-letter {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            float: left;
+            margin-right: 8px;
+            line-height: 1;
+        }
+
+        /* Class bantuan untuk merapikan teks */
+        .text-center { text-align: center; }
+        .instruction-text { text-align: center; font-style: italic; margin-bottom: 40px; color: var(--text-muted); }
+        .closing-title { margin-top: 50px; font-size: 2rem; }
+
+        .gods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        .god-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .god-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .stone-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .asur { color: var(--asur-glow); text-shadow: 0 0 15px var(--asur-glow), 0 0 5px var(--asur-glow); }
+        .shamash { color: var(--shamash-glow); text-shadow: 0 0 15px var(--shamash-glow), 0 0 5px var(--shamash-glow); }
+        .enlil { color: var(--enlil-glow); text-shadow: 0 0 15px var(--enlil-glow), 0 0 5px var(--enlil-glow); }
+        .nergal { color: var(--nergal-glow); text-shadow: 0 0 15px var(--nergal-glow), 0 0 5px var(--nergal-glow); }
+        .dupgall { color: var(--dupgall-glow); text-shadow: 0 0 15px var(--dupgall-glow), 0 0 5px var(--dupgall-glow); }
+        .marduk { color: var(--marduk-glow); text-shadow: 0 0 15px var(--marduk-glow), 0 0 5px var(--marduk-glow); }
+
+        .god-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            transition: color 0.5s ease;
+        }
+
+        .void-section {
+            background: radial-gradient(circle at center, var(--void-glow) 0%, var(--dark-bg) 60%);
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(58, 12, 163, 0.5);
+            border-bottom: 1px solid rgba(58, 12, 163, 0.5);
+            transition: background 0.5s ease;
+        }
+
+        .void-text {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.4rem;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--footer-text);
+            transition: color 0.5s ease;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--modal-overlay);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease, background-color 0.5s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--modal-bg);
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+            transform: scale(0.8);
+            transition: transform 0.3s ease, background 0.5s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: var(--gold);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--text-light);
+        }
+
+        .modal-desc {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-top: 20px;
+            color: var(--text-muted);
+            text-align: justify;
+            transition: color 0.5s ease;
+        }
+
+        .music-btn, .theme-btn {
+            position: fixed;
+            bottom: 20px;
+            background: var(--btn-bg);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn { left: 20px; }
+        .theme-btn { right: 20px; }
+
+        .music-btn:hover, .theme-btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--text-light);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Penyesuaian khusus layar HP */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            .story-section { font-size: 1.1rem; }
+            .modal-content { padding: 20px; }
+            .music-btn { bottom: 10px; left: 10px; font-size: 0.8rem; padding: 10px 15px; }
+            .theme-btn { bottom: 10px; right: 10px; font-size: 0.8rem; padding: 10px 15px; }
+            footer { padding-bottom: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="bgm.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <button id="musicToggle" class="music-btn" onclick="toggleMusic()" aria-label="Putar Musik">🎵 Putar Lagu</button>
+    <button id="themeToggle" class="theme-btn" onclick="toggleTheme()" aria-label="Ganti Tema">☀️ Mode Terang</button>
+
+    <header class="hero">
+        <h1>Kejatuhan Babylonia</h1>
+        <p>Legenda Enki dan Enam Batu Quarks</p>
+    </header>
+
+    <main class="container">
+        <div class="story-section">
+            <p>Miliaran tahun yang lalu, terdapat sebuah peradaban jaya tempat para selestial dan astral tinggal. Babylonia, peradaban tertua di dunia. Kerajaan mereka dikuasai oleh seorang raja bernama Anum. Dewa langit, bapa dari para dewa. Namun, Anum adalah raja tiran yang jahat.</p>
+        </div>
+
+        <div class="story-section">
+            <p>Kerajaan di bawah pemerintahannya memang menumbuhkan peradaban yang sangat pesat. Namun, sifatnya yang kejam menumbuhkan kebencian di antara rakyat Babylonia. Di balik keunggulan Babylonia, banyak anak dan rakyat kecil terlantar dan dikorbankan. Diperbudak, demi sebuah kejayaan semu.</p>
+        </div>
+
+        <div class="story-section">
+            <p>Hingga akhirnya, berdirilah seorang dewa yang berani memberontak melawan kekejaman Anum. Ia adalah dewa bernama Enki. Dengan tekad dan semangatnya, ia berhasil menyatukan enam dewa lain untuk berdiri di sisinya dan membantunya dalam perang kosmis melawan sang bapa dewa.</p>
+        </div>
+
+        <h2>Pengorbanan Enam Dewa</h2>
+        <p class="instruction-text">Klik pada batu untuk membaca kisah pengorbanannya.</p>
+
+        <div class="gods-grid">
+            <div class="god-card" onclick="openModal(this)" data-name="Asur" data-desc="Asur mengorbankan api kehidupannya ke dalam batu quarks merah. Sihirnya membakar rantai takdir Anum, memastikan sang tiran tidak akan pernah bisa melarikan diri dari Void." tabindex="0">
+                <div class="stone-icon asur">✦</div>
+                <div class="god-name">Asur</div>
+            </div>
+            <div class="god-card" onclick="openModal(this)" data-name="Shamash" data-desc="Sebagai dewa matahari, Shamash menanamkan cahaya kebenarannya ke dalam batu quarks emas. Sinarnya bertugas membutakan mata Anum dalam kegelapan abadi." tabindex="0">
+                <div class="stone-icon shamash">✦</div>
+                <div class="god-name">Shamash</div>
+            </div>
+            <div class="god-card" onclick="openModal(this)" data-name="Enlil" data-desc="Enlil, sang dewa badai, meniupkan nafas terakhirnya ke dalam batu quarks hijau. Kekuatannya menciptakan pusaran angin penahan yang mengunci ruang dan waktu Babylonia." tabindex="0">
+                <div class="stone-icon enlil">✦</div>
+                <div class="god-name">Enlil</div>
+            </div>
+            <div class="god-card" onclick="openModal(this)" data-name="Nergal" data-desc="Menguasai dunia bawah, Nergal menyegel gerbang maut dengan batu quarks ungu gelap. Ia memastikan pasukan iblis Anum terperangkap bersama raja mereka selamanya." tabindex="0">
+                <div class="stone-icon nergal">✦</div>
+                <div class="god-name">Nergal</div>
+            </div>
+            <div class="god-card" onclick="openModal(this)" data-name="Dupgall Nun" data-desc="Dengan kebijaksanaan lautan kosmis, Dupgall Nun meneteskan air matanya ke dalam batu quarks biru. Sihirnya menghapus ingatan alam semesta tentang jalan menuju Babylonia." tabindex="0">
+                <div class="stone-icon dupgall">✦</div>
+                <div class="god-name">Dupgall Nun</div>
+            </div>
+            <div class="god-card" onclick="openModal(this)" data-name="Marduk" data-desc="Marduk, ksatria paling berani, menyatukan kekuatan lima batu lainnya menggunakan batu quarks putih bersinar, menjadi kunci utama yang menutup dimensi Void seutuhnya." tabindex="0">
+                <div class="stone-icon marduk">✦</div>
+                <div class="god-name">Marduk</div>
+            </div>
+        </div>
+    </main>
+
+    <section class="void-section">
+        <h2>Segel di Dalam Void</h2>
+        <p class="void-text">
+            Keenam dewa tersebut mengorbankan diri mereka dan memasukkan sihir suci mereka ke dalam 6 batu kristal. Keenam batu itulah yang sekarang disebut sebagai <strong>Batu Quarks</strong> legendaris. 
+            <br><br>
+            Dengan 6 batu ini, mereka berhasil mengunci Babylonia di dalam <em>void</em> kehampaan agar dunia luar terhindar dari pengaruh gelap Anum.
+        </p>
+    </section>
+
+    <main class="container">
+        <div class="story-section text-center" style="margin-top: 40px;">
+            <p>Enki memastikan, tidak ada siapapun yang bisa menemukan segel dari Babylonia. Empat batu terpencar, bersembunyi di tempat yang bahkan tidak diketahui oleh Enki sendiri. Lalu, dua sisanya ia sembunyikan dengan tangannya sendiri. Tidak ada yang tahu di mana, dan apakah batu itu masih ada sama sekali...</p>
+            <h3 class="closing-title">Batu legendaris itu telah tersembunyi untuk sekian lamanya.</h3>
+        </div>
+    </main>
+
+    <footer>
+        <p>Mitos Babylonia Kuno &copy; 2026 by Andry Arviansyah. Tersembunyi di balik bintang-bintang.</p>
+    </footer>
+
+    <div id="godModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalName">Nama Dewa</h2>
+            <p id="modalDesc" class="modal-desc">Deskripsi singkat tentang dewa ini.</p>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("godModal");
+        const modalName = document.getElementById("modalName");
+        const modalDesc = document.getElementById("modalDesc");
+        let isModalOpen = false;
+
+        function openModal(element) {
+            modalName.innerText = element.getAttribute('data-name');
+            modalDesc.innerText = element.getAttribute('data-desc');
+            modal.style.display = "flex";
+            document.body.style.overflow = "hidden";
+            isModalOpen = true;
+            setTimeout(() => { modal.classList.add("show"); }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.remove("show");
+            document.body.style.overflow = "auto";
+            isModalOpen = false;
+            setTimeout(() => { modal.style.display = "none"; }, 300);
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) { closeModal(); }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "Escape" && isModalOpen) { closeModal(); }
+        });
+
+        const bgm = document.getElementById("bgm");
+        const musicToggle = document.getElementById("musicToggle");
+        let isPlaying = false;
+        bgm.volume = 0.4; 
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgm.pause();
+                musicToggle.innerText = "🎵 Putar Lagu";
+                musicToggle.style.color = "var(--gold)";
+                musicToggle.style.background = "var(--btn-bg)";
+            } else {
+                bgm.play();
+                musicToggle.innerText = "⏸ Jeda Lagu";
+                musicToggle.style.color = "var(--text-light)";
+                musicToggle.style.background = "rgba(212, 175, 55, 0.2)";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        const themeToggle = document.getElementById("themeToggle");
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                themeToggle.innerText = "🌙 Mode Gelap";
+            }
+        });
+
+        function toggleTheme() {
+            document.body.classList.toggle("light-mode");
+            const isLight = document.body.classList.contains("light-mode");
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            themeToggle.innerText = isLight ? "🌙 Mode Gelap" : "☀️ Mode Terang";
+        }
+    </script>
+
+</body>
+</html>
